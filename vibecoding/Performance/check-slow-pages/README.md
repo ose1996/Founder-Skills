@@ -24,3 +24,7 @@ Ask an assistant with Python 3.8 or newer and SQLite support to run `python3 scr
 A fresh agent found this skill from the VibeCoding guide using a question about a spinner after sign-in. On a separate development branch on macOS with Python 3.15.2 and SQLite 3.53.4, the agent ran the command above. The 10-order case went from 11 reads to 2 and the 40-order case from 41 to 2. Both went from FAIL to PASS. Zero and one order passed both ways. Separate checks confirmed the example catches reversed items, orders from another shop and a return to one extra read per order.
 
 The repeated reads first surfaced in a different application. A comparison using simulated database responses there and the independent SQLite store example both showed the same pattern. Only the store example ran real database queries in this check. Browser timings, physical devices and other database engines remain unverified.
+
+To repeat the extra checks, use a disposable copy of the demo. Make one change at a time and start from the original each time. Reverse the item order with `ORDER BY parent, pos DESC`, include both shops with `WHERE shop>0`, or disable grouping by replacing `if batch and rows:` with `if False:`. Run the same command after each change. Each altered copy should exit with an error.
+
+With other tools, keep the same comparison. Increase the list size, count reads, check the same records appear in the same order and time the first useful action separately. Use your own database tools to count reads. The two-read limit belongs to this example.

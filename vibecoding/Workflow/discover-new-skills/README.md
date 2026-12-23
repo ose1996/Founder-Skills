@@ -28,3 +28,5 @@ The assistant reviews what you provide. You decide which lessons deserve a separ
 ## How we checked this skill
 
 One fresh agent found the skill from the folder guide and separated the three example outcomes into an automatic check, a team workflow and a possible shared skill. A second agent reviewed real changes to a mobile chat screen using Git history. It held back a wider recommendation because the changes alone could not establish results on a physical phone. These runs checked the review process. They did not test a phone or a live checkout.
+
+A fresh agent found this skill from the VibeCoding guide and ran `python3 scripts/demo.py` from this folder on macOS 12.7.6 (Intel), Python 3.15.2, at commit `261292c`. Both methods read the original $24 price correctly. After the supplier moved the price column, reading column two returned $6 (the expected failure). Looking up the column named `price` still returned $24. The script exited with code 0 because it reproduced both the mistake and the correction. This checks the fictional catalog example only.
