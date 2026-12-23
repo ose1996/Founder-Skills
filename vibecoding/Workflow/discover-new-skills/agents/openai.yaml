@@ -1,0 +1,4 @@
+interface:
+  display_name: "Discover New Skills"
+  short_description: "Find skills worth keeping after a feature build"
+  default_prompt: "Use $discover-new-skills to review this feature and identify what to teach our agent and what other founders could reuse."

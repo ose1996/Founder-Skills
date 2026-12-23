@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Slow Pages"
+  short_description: "Find what keeps customers waiting for a page"
+  default_prompt: "Use $check-slow-pages to trace what delays the first useful action and show what remains unmeasured."
