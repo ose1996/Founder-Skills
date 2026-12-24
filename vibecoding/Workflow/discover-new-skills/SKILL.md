@@ -37,9 +37,3 @@ A proposed transfer test is a hypothesis. Label it pending until demonstrated el
 - **Keep here.** Name the smallest useful improvement and why. Give a trigger and the decision it would teach. Preserve useful local improvements even when nothing qualifies publicly.
 - **Worth sharing.** Give one candidate or “None” with a reason. Include the affected area and a verb-led title of at most three words naming the subject. In one sentence say who benefits and when. Give the independent test, prerequisites, expected result and limits.
 - **Next step.** State what to verify or which decision needs the founder. Wait for selection before creating a package. This review gives no permission to edit a project, publish, contact anyone or use production.
-
-## Optional practice
-
-Skip these examples when reviewing real evidence.
-
-From this skill folder, run `python3 scripts/demo.py` for synthetic evidence. One FAIL row is intentional and the script exits successfully when the failure and correction both reproduce. Alternatively review [the build notes](examples/build-notes.md) without any software. Apply the same decision process to each feature separately. The [founder guide](README.md) includes the checks for a useful answer.

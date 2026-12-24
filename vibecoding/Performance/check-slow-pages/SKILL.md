@@ -16,11 +16,15 @@ Inspect existing tests, profiling tools and permitted environments. Use syntheti
 3. **Screen.** Compare request start, response completion and visible content in browser network and rendering tools. Look for serialized calls, duplicate session reads, hidden panels and expensive layout. If two requests start together and both must finish, the later completion controls that wait. Check what happens when only an optional response is delayed in a test. Verify the first action works and later errors remain visible.
 4. **Server.** Count repeated helpers per request and repeated requests per page. Compare a small and large fixture. One list read followed by a read per row suggests batching. Count actual statements around the operation, excluding fixture setup. If a decision is calculated twice, check whether both calls see the same user, inputs and snapshot before proposing reuse. Check invalidation on writes and sign-out.
 5. **Verify.** Compare contents, stable ordering, empty groups, access boundaries, filters and pagination before and after. Test query growth across sizes with an appropriate bound for this operation. Repeat matched end-to-end runs and report sample count, median and range when available. Separate measured, simulated, code-derived and unknown results.
-6. Fill the [report](report.md) or give the equivalent in chat. Prioritize the best-supported cause on the waiting path. Give the founder one visible check and a regression test for the developer.
+6. Give the report below. Prioritize the best-supported cause on the waiting path. Give the founder one visible check and a regression test for the developer.
 
-## Reproduce the example
+## Report
 
-From this folder run `python3 scripts/demo.py` with Python 3.8+ and built-in SQLite. For 40 orders, expect 41 reads FAIL then 2 PASS with identical data. An unexpected count or content mismatch exits unsuccessfully. The two-read limit belongs to this fixture. The final lines model two parallel responses with different display requirements. They measure no browser activity.
+- **What the customer needs.** Page, action, start event and first usable result.
+- **How we checked.** Version, test account type, record count, device, network, cache state and repeat count.
+- **What they wait for.** For the screen, then the server and database, list what must finish, what can arrive later, and the evidence or missing check.
+- **Before and after.** Typical time and range, request counts and database reads, kept separate. Mark missing measurements.
+- **Next decision.** The most useful change to test, its risk, how to check the result stays correct and what the founder should try.
 
 ## Dead ends
 
